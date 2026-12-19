@@ -4,29 +4,32 @@
   "description": "Chrome extension to generate Plex-friendly filenames based on IMDB",
   "private": true,
   "scripts": {
-    "watch": "node ./node_modules/webpack/bin/webpack.js --mode=development --watch --config config/webpack.config.js",
-    "build": "node ./node_modules/webpack/bin/webpack.js --mode=production --config config/webpack.config.js",
+    "watch": "webpack --mode=development --watch --config config/webpack.config.js",
+    "build": "webpack --mode=production --config config/webpack.config.js",
     "zip": "cd build && zip -r ../${npm_package_name}.zip .",
-    "cleanup": "rm -f ${npm_package_name}.zip && rm -rf build/*",
+    "cleanup": "rm -f ${npm_package_name}.zip && rm -rf build",
     "release": "npm run cleanup && npm run build && npm run zip",
-    "lint": "eslint --ext .ts,.js --max-warnings=0 .",
-    "prettier": "prettier --write"
+    "lint": "eslint --max-warnings=0 .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "pre-commit": [
     "lint"
   ],
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "copy-webpack-plugin": "^14.0.0",
-    "css-loader": "^6.8.1",
-    "eslint": "^8.56.0",
-    "eslint-config-google": "^0.14.0",
-    "file-loader": "^6.2.0",
-    "mini-css-extract-plugin": "^0.10.1",
+    "css-loader": "^7.1.5",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "mini-css-extract-plugin": "^2.10.2",
     "pre-commit": "^2.0.0",
-    "prettier": "^3.1.1",
-    "size-plugin": "^1.2.0",
+    "prettier": "^3.10.3",
     "webpack": "^5.105.0",
-    "webpack-cli": "^4.10.0",
-    "webpack-merge": "^5.10.0"
+    "webpack-cli": "^7.3.3",
+    "webpack-merge": "^6.0.1"
+  },
+  "engines": {
+    "node": ">=26"
   }
 }
